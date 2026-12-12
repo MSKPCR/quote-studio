@@ -504,7 +504,7 @@ function sheetHTML(q){const s=issuerOf(q),t=totals(q),c=q.client||{},b=bankOf(q)
     <div class="c1-8"><p class="y-lab">Quotation to</p><p class="y-client">${esc(c.name)||"&nbsp;"}</p>
       <p>${esc(c.address).replace(/\n/g,"<br>")}</p>${c.taxId?`<p class="g" style="margin-top:6px">Tax ID ${esc(c.taxId)}</p>`:""}${c.contact?`<p class="g">Attn ${esc(c.contact)}</p>`:""}</div>
     <div class="c9-12"><p class="y-lab">From</p><p class="y-from">${esc(s.nameTh)}</p>
-      ${s.email?`<p>${esc(s.email)}</p>`:""}${s.phone?`<p>${esc(s.phone)}</p>`:""}</div>
+      ${s.address?`<p>${esc(s.address).replace(/\n/g,"<br>")}</p>`:""}${(s.email||s.phone)?`<div style="margin-top:6px">`:""}${s.email?`<p>${esc(s.email)}</p>`:""}${s.phone?`<p>${esc(s.phone)}</p>`:""}${(s.email||s.phone)?`</div>`:""}</div>
   </div></div>
   <div class="gr y-row"><p class="c1-8 y-proj">${esc(q.project)||"&nbsp;"}</p><p class="c9-12 rt y-no">QUOTATION NO. ${esc(q.no)}</p></div>
   <div class="gr y-th y-lab"><span class="c1" style="color:var(--g)">No</span><span class="c2-8">Item description</span><span class="y-nums"><span>Price</span><span>Qty</span><span>Total</span></span></div>
