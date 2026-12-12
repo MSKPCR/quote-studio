@@ -775,7 +775,7 @@ function paintSettings(){const d=draft;
     <label class="days"><input type="number" inputmode="numeric" data-set="validDays" value="${esc(d.validDays??30)}" aria-label="Valid for, in days"><span>days</span></label></div>
   </div></details>
   <details class="pset" data-sec="backup" ${openSec.has("backup")?"open":""}><summary><span><span class="pt">Backup &amp; restore</span><span class="ph">Keep a copy of your data, or move it to another device</span></span></summary><div class="pset-body">
-    <p class="sub" style="font-size:14px;line-height:1.55">Your quotations, clients and settings are stored in this browser only. Clearing the browser, or switching to another phone or computer, leaves them behind. Save a backup now and then, and keep the file somewhere safe such as Google Drive.</p>
+    <p class="sub" style="font-size:14px;line-height:1.55">Your quotations, clients and settings are stored in this browser only. Clearing the browser, or switching to another phone or computer, leaves them behind. Save a backup now and then, and keep the file somewhere safe such as Google Drive. On a phone, choose Save to Files when the share menu opens.</p>
     <p class="sub">${lastBackup()?`Last backup: ${lastBackup()}`:"No backup saved yet"}</p>
     <div class="add-row"><button class="addjob" data-act="backup">Save backup</button><button class="addjob" data-act="restore">Restore from file</button></div>
     <p class="sub">Restoring replaces everything on this device with the backup.</p>
@@ -854,7 +854,12 @@ fixLogos();
 function lastBackup(){try{return localStorage.getItem("qsf_lastBackup")||""}catch(e){return""}}
 const doBackup=async()=>{const data={app:"quote-studio",version:1,exportedAt:new Date().toISOString(),settings,clients,quotes};
   const d=new Date(),n=`quote-studio-backup_${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.json`;
-  await downloads.save({filename:n,data:new Blob([JSON.stringify(data,null,1)],{type:"application/json"})});try{localStorage.setItem("qsf_lastBackup",fmtDate(today()))}catch(e){}toast("Backup saved");if(view==="settings")paintSettings()};
+  const txt=JSON.stringify(data,null,1);
+  /* phones open a .json download as a page of code, so hand the file to the share sheet ("Save to Files") instead */
+  let shared=false;try{const file=new File([txt],n,{type:"application/octet-stream"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})&&matchMedia("(pointer:coarse)").matches){await navigator.share({files:[file],title:"Quote Studio backup"});shared=true}}
+  catch(err){if(err&&err.name==="AbortError")return}
+  if(!shared)await downloads.save({filename:n,data:new Blob([txt],{type:"application/octet-stream"})});try{localStorage.setItem("qsf_lastBackup",fmtDate(today()))}catch(e){}toast("Backup saved");if(view==="settings")paintSettings()};
 $("#settingsBox").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;if(b.dataset.act==="backup")doBackup();if(b.dataset.act==="restore")$("#restoreFile").click()});
 $("#restoreFile").onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
   try{const d=JSON.parse(await f.text());if(d.app!=="quote-studio"||!d.settings)throw 0;
