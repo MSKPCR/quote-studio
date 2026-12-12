@@ -23,7 +23,7 @@
 <style>
 /* Layout: one narrow column of soft white cards on a grey ground; folder-style step tabs; fixed action bar at the thumb */
 :root{
-  --bg:#ECECEC; --surface:#FFFFFF; --fill:#F2F2F2; --fill2:#E7E7E7; --fg:#0E0E0E; --muted:#8C8C8C; --line:#E8E8E8;
+  --bg:#E4E4E4; --surface:#FFFFFF; --fill:#F2F2F2; --fill2:#E7E7E7; --fg:#0E0E0E; --muted:#8C8C8C; --line:#E8E8E8;
   --accent:#0E0E0E; --accent-ink:#FFFFFF; --danger:#C2412D;
   --f-ui:"Geist","Noto Sans Thai",system-ui,sans-serif;
   --f-mono:"Geist","Noto Sans Thai",system-ui,sans-serif;
@@ -291,30 +291,48 @@ details.tip[open]>summary{background:var(--fg);color:var(--bg);box-shadow:none}
 @media (prefers-reduced-motion:no-preference){.seg button,.step,.row-item,.big{transition:background .15s,color .15s}}
 @media (max-width:460px){.ctl-row{grid-template-columns:minmax(0,1fr);gap:10px}.seg button{padding:7px 11px;font-size:13px}.big{padding:13px 16px;font-size:14px}.bar .total b{font-size:16px}.bar .total{font-size:11px}#bPrev{width:44px;height:44px}#bDraft{padding:13px 14px}.step{padding:13px 12px 11px;font-size:14px}.step.on{--ul:28px}.panel{padding:20px 16px 22px}}
 
+
+/* ---------- elevation ---------- */
+:root{--elev:0 1px 3px rgba(0,0,0,.06),0 10px 30px -6px rgba(0,0,0,.13)}
+.wiz-card{filter:drop-shadow(0 1px 2px rgba(0,0,0,.06)) drop-shadow(0 10px 22px rgba(0,0,0,.10))}
+.wiz-card .panel{box-shadow:none!important}
+.step:not(.on){background:rgba(255,255,255,.55)}
+
+@media (prefers-color-scheme:dark){:root{--elev:0 1px 3px rgba(0,0,0,.4),0 10px 30px -6px rgba(0,0,0,.6)}.step:not(.on){background:rgba(255,255,255,.06)}.wiz-card{filter:drop-shadow(0 1px 2px rgba(0,0,0,.4)) drop-shadow(0 10px 22px rgba(0,0,0,.5))}}
+.panel,details.pset,.menu,#historyList>.card,#clientList>.card,#settingsBox>.card{box-shadow:var(--elev)}
+.sheet-frame{box-shadow:0 0 0 1px rgba(0,0,0,.04),0 4px 10px rgba(0,0,0,.05),0 34px 70px -26px rgba(0,0,0,.40)}
+.pset-body .card{box-shadow:none}
+
+/* ---------- phone layout ---------- */
+@media (max-width:560px){
+.ctl-row{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:12px 0}
+.ctl-row>.lab{flex:0 0 auto;font-size:14px}
+.ctl-row>.seg,.ctl-row>.disc-wrap,.ctl-row>.yi{margin-left:auto}
+.disc-wrap{justify-items:end}
+.yi{justify-content:flex-end;gap:6px 10px}
+.yi-s{flex-basis:100%;text-align:right;font-size:12.5px}
+.yi-btn{padding:8px 14px;font-size:14px}
+.drow .days{justify-self:start}
+.bar .total{font-size:10.5px}
+#yiCtl .yi{display:contents}#yiCtl .yi-btn{margin-left:auto}
+}
+@media (max-width:380px){.bar-in .big{padding:11px 11px;font-size:13px}.bar .total b{font-size:15px}}
 /* ---------- motion ---------- */
-:root{--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
-@keyframes qs-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+:root{--ease:cubic-bezier(.4,0,.2,1);--ease-out:cubic-bezier(.2,0,0,1)}
+@keyframes qs-drop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes qs-drop-sm{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @keyframes qs-fade{from{opacity:0}to{opacity:1}}
-@keyframes qs-pop{0%{opacity:0;transform:scale(.96) translateY(6px)}100%{opacity:1;transform:none}}
-@keyframes qs-tick{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
-@keyframes qs-menu{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
-.pane:not([hidden]),#s3sheet:not([hidden]){animation:qs-in .32s var(--ease) both}
-#s3sheet:not([hidden]){animation-delay:.06s}
-.menu:not([hidden]){animation:qs-menu .22s var(--ease) both;transform-origin:top right}
-.pset.opening[open]>.pset-body{animation:qs-in .28s var(--ease) both}
-.pset>summary::after{transition:transform .25s var(--ease),margin .25s var(--ease)}
-.qs-pop,[data-new]{animation:qs-pop .34s var(--ease) both}
-.dc-row:not([hidden]){animation:qs-in .22s var(--ease) both}
-.toast.in{animation:qs-fade .3s var(--ease) both}
-.is-saved,.saved-note{animation:qs-fade .25s var(--ease) both}
-.row-item.sel .ck svg,.row-item.sel .ck>*{animation:qs-tick .3s var(--spring) both}
-.big,.addjob,.rm-last,.link,.seg button,.step,.row-item,.mrow,.sw span,.yi-btn,.inst-x,#btnNew,#btnMenu{transition:transform .14s var(--ease),background-color .18s var(--ease),color .18s var(--ease),box-shadow .2s var(--ease),opacity .18s}
-.big:active,.addjob:active,.rm-last:active,.yi-btn:active,#btnNew:active,#btnMenu:active{transform:scale(.96)}
-.seg button:active,.link:active,.inst-x:active{transform:scale(.94)}
-.row-item:active,.mrow:active{transform:scale(.99)}
-.sw:hover span{transform:scale(1.08)}.sw:active span{transform:scale(.92)}
-.sw input:checked+span{transition:box-shadow .2s var(--ease),transform .14s var(--ease)}
-.step:active{transform:translateY(1px)}
+.panel .pane:not([hidden]){animation:qs-drop .38s var(--ease-out) both}
+#s3sheet:not([hidden]) .sheet-frame{animation:qs-drop .45s var(--ease-out) .08s both}
+.pset.opening[open]>.pset-body{animation:qs-drop .34s var(--ease-out) both}
+.menu:not([hidden]){animation:qs-drop-sm .28s var(--ease-out) both}
+.qs-pop,[data-new]{animation:qs-drop-sm .32s var(--ease-out) both}
+.dc-row:not([hidden]){animation:qs-drop-sm .24s var(--ease-out) both}
+#wizard:not([hidden]),#p-history:not([hidden]),#p-clients:not([hidden]),#p-settings:not([hidden]){animation:qs-fade .24s var(--ease) both}
+.toast.in,.is-saved,.saved-note{animation:qs-fade .3s var(--ease) both}
+.pset>summary::after{transition:transform .3s var(--ease),margin .3s var(--ease)}
+.big,.addjob,.rm-last,.link,.seg button,.step,.row-item,.mrow,.sw span,.yi-btn,.inst-x,#btnNew,#btnMenu{transition:transform .12s var(--ease),background-color .2s var(--ease),color .2s var(--ease),box-shadow .2s var(--ease),opacity .2s var(--ease)}
+.big:active,.addjob:active,.rm-last:active,.yi-btn:active,#btnNew:active,#btnMenu:active,.seg button:active{transform:scale(.98)}
 .big:disabled{transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -333,6 +351,7 @@ details.tip[open]>summary{background:var(--fg);color:var(--bg);box-shadow:none}
   </nav>
 
   <main id="wizard" class="pane" data-step="1">
+    <div class="wiz-card">
     <div class="steps" role="tablist">
       <button class="step" data-step="1" role="tab">Client</button>
       <button class="step" data-step="2" role="tab">Scope</button>
@@ -369,6 +388,7 @@ details.tip[open]>summary{background:var(--fg);color:var(--bg);box-shadow:none}
           <div class="ctl-row"><span class="lab">Withholding tax</span><div class="seg" id="segWht"></div></div>
         </div>
       </section>
+    </div>
     </div>
     <div id="s3sheet" hidden><div class="sheet-frame" id="frame"><div class="sheet-scale" id="scale"></div></div></div>
   </main>
@@ -503,7 +523,7 @@ function go(v){if(v!==view)toast("");view=v;$("#menu").hidden=true;$("#btnMenu")
   $("#wizard").hidden=v!=="wizard";["history","clients","settings"].forEach(x=>$("#p-"+x).hidden=x!==v);
   if(v==="wizard")setStep(step);if(v==="history")renderHistory();if(v==="clients")renderClients();if(v==="settings")renderSettings();
   renderBar();window.scrollTo(0,0)}
-function setStep(n){step=n;["s1","s2","s3"].forEach((id,i)=>$("#"+id).hidden=i+1!==n);$("#s3sheet").hidden=n!==3;$("#wizard").dataset.step=n;
+function setStep(n){$("#wizard").dataset.dir=n<step?"back":"fwd";step=n;["s1","s2","s3"].forEach((id,i)=>$("#"+id).hidden=i+1!==n);$("#s3sheet").hidden=n!==3;$("#wizard").dataset.step=n;
   $$(".step").forEach(b=>{const k=+b.dataset.step;b.classList.toggle("on",k===n);b.setAttribute("aria-selected",k===n);b.classList.toggle("done",k<n)});
   if(n===1)renderClientCards();if(n===2)renderJobs();if(n===2)$("#q_note").value=cur.extraNote||"";if(n===3){if(!isIssued(cur))applySet(cur);autoFill(cur);renderQuick();renderMore();render()}
   renderBar();window.scrollTo(0,0);toast("")}
